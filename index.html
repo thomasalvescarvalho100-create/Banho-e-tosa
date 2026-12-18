@@ -332,6 +332,13 @@
       font-weight: 600;
     }
 
+    .sm-btn.ig {
+      background: var(--pink-soft);
+      border-color: #f6c8dc;
+      color: #9e3b64;
+      font-weight: 600;
+    }
+
     .sm-btn.paid-ok {
       background: var(--ok-bg);
       border-color: #bfe8cf;
@@ -490,6 +497,33 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .post-canvas-wrap {
+      display: flex;
+      justify-content: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    #postCanvas {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: #ffffff;
+      display: block;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: var(--ok-ink);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -634,6 +668,45 @@
     </form>
   </dialog>
 
+  <dialog id="postDialog">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;" id="postModalTitle">Gerador de post — Instagram</h2>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="postStyle">Estilo da legenda</label>
+        <select id="postStyle">
+          <option value="carinho">Carinho &amp; fofura</option>
+          <option value="antes_depois">Visual renovado</option>
+          <option value="rotina">Dia a dia na agenda</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="postPhotoInput">Foto do cachorro</label>
+        <input type="file" id="postPhotoInput" accept="image/*" />
+      </div>
+    </div>
+
+    <div class="post-canvas-wrap">
+      <canvas id="postCanvas" width="800" height="800"></canvas>
+    </div>
+
+    <div class="field">
+      <label for="postCaption">Legenda pronta (você pode editar)</label>
+      <textarea id="postCaption" rows="5"></textarea>
+      <div class="copy-feedback" id="copyFeedback"></div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="sm-btn ig" id="copyCaptionBtn">Copiar legenda</button>
+      <button type="button" class="sm-btn" id="downloadCardBtn">Baixar imagem</button>
+      <a class="sm-btn wa" id="openInstaLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Abrir Instagram</a>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-pri" id="closePostDialog">Fechar</button>
+    </div>
+  </dialog>
+
   <dialog id="configDialog">
     <h2 style="margin:0 0 10px;font-size:1.1rem;">Regras da semana e backup</h2>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
@@ -677,6 +750,8 @@
     let state = loadState();
     let currentDate = todayISO();
     let forceOverlap = false;
+    let activePostAppt = null;
+    let loadedPhotoImg = null;
 
     function loadState() {
       try {
@@ -858,6 +933,7 @@
                 ${item.paid ? 'Pago' : 'Marcar pago'}
               </button>
               <button type="button" class="sm-btn" onclick="scheduleNext('${item.id}')">Agendar próximo</button>
+              <button type="button" class="sm-btn ig" onclick="openPostGenerator('${item.id}')">Gerar post</button>
               ${waConfirm ? `<a class="sm-btn wa" target="_blank" rel="noopener" href="${waConfirm}">WhatsApp confirmar</a>` : ''}
               ${item.status === 'Pronto' && waReady ? `<a class="sm-btn wa" target="_blank" rel="noopener" href="${waReady}">Avisar pronto</a>` : ''}
               <button type="button" class="sm-btn danger" onclick="removeAppt('${item.id}')">Excluir</button>
@@ -908,6 +984,161 @@
         notes: base.notes
       }, 'Agendar próximo (próxima semana)');
     }
+
+    function buildCaption(appt, style) {
+      const srv = (appt.service || 'banho').toLowerCase();
+      const pet = appt.pet || 'nosso pet';
+      if (style === 'antes_depois') {
+        return `${pet} passou por ${srv} (porte ${appt.size.toLowerCase()}) e saiu renovado aqui na Tia Duda Banho e Tosa! Obrigado pela confiança, ${appt.owner}.\n\n#banhoetosa #petshop #cachorros #tosa #cuidadospet`;
+      }
+      if (style === 'rotina') {
+        return `Mais um dia de muito cuidado na agenda! ${pet} caprichou no ${srv} hoje com a Tia Duda Banho e Tosa.\n\n#diadia #banhoetosa #petlover #caes`;
+      }
+      return `${pet} passou por aqui para um ${srv} bem cheiroso e cheio de carinho na Tia Duda Banho e Tosa! Ficou demais!\n\n#tiadudabanhoetosa #banhoetosa #cachorro #fofura`;
+    }
+
+    function drawPostCard() {
+      const canvas = document.getElementById('postCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#fdf8fb';
+      ctx.fillRect(0, 0, w, h);
+
+      // Faixa superior lilás e rosa
+      ctx.fillStyle = '#8d68b8';
+      ctx.fillRect(0, 0, w, 120);
+      ctx.fillStyle = '#e58eb2';
+      ctx.fillRect(0, 120, w, 14);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('Tia Duda Banho e Tosa', 36, 72);
+
+      // Área da foto ou cartão central
+      const boxX = 48;
+      const boxY = 160;
+      const boxW = w - 96;
+      const boxH = 470;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, boxH, 28);
+      ctx.clip();
+
+      if (loadedPhotoImg) {
+        const imgRatio = loadedPhotoImg.width / loadedPhotoImg.height;
+        const boxRatio = boxW / boxH;
+        let drawW = boxW;
+        let drawH = boxH;
+        let offsetX = boxX;
+        let offsetY = boxY;
+        if (imgRatio > boxRatio) {
+          drawH = boxH;
+          drawW = boxH * imgRatio;
+          offsetX = boxX - (drawW - boxW) / 2;
+        } else {
+          drawW = boxW;
+          drawH = boxW / imgRatio;
+          offsetY = boxY - (drawH - boxH) / 2;
+        }
+        ctx.drawImage(loadedPhotoImg, offsetX, offsetY, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#efe5fb';
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.fillStyle = '#6f4c99';
+        ctx.font = 'bold 48px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(activePostAppt?.pet || 'Pet Especial', w / 2, boxY + 215);
+        ctx.fillStyle = '#9e3b64';
+        ctx.font = '600 28px sans-serif';
+        ctx.fillText('Selecione uma foto ao lado para montar o card', w / 2, boxY + 270);
+        ctx.textAlign = 'left';
+      }
+      ctx.restore();
+
+      // Rodapé com nome do pet e serviço
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(48, 654, w - 96, 104);
+      ctx.strokeStyle = '#ead9f0';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(48, 654, w - 96, 104);
+
+      ctx.fillStyle = '#2b2333';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(activePostAppt?.pet || 'Cachorro', 72, 698);
+
+      ctx.fillStyle = '#6e627a';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(`${activePostAppt?.service || 'Banho'} · Porte ${activePostAppt?.size || ''}`, 72, 736);
+    }
+
+    function openPostGenerator(id) {
+      const appt = state.appointments.find(a => a.id === id);
+      if (!appt) return;
+      activePostAppt = appt;
+      loadedPhotoImg = null;
+      document.getElementById('postPhotoInput').value = '';
+      document.getElementById('postStyle').value = 'carinho';
+      document.getElementById('copyFeedback').textContent = '';
+      document.getElementById('postModalTitle').textContent = `Post do Instagram — ${appt.pet}`;
+      document.getElementById('postCaption').value = buildCaption(appt, 'carinho');
+      drawPostCard();
+      document.getElementById('postDialog').showModal();
+    }
+
+    document.getElementById('postStyle').addEventListener('change', (e) => {
+      if (!activePostAppt) return;
+      document.getElementById('postCaption').value = buildCaption(activePostAppt, e.target.value);
+    });
+
+    document.getElementById('postPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) {
+        loadedPhotoImg = null;
+        drawPostCard();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          loadedPhotoImg = img;
+          drawPostCard();
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('copyCaptionBtn').addEventListener('click', async () => {
+      const text = document.getElementById('postCaption').value;
+      const feedback = document.getElementById('copyFeedback');
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = 'Legenda copiada. Agora cole no Instagram.';
+      } catch {
+        const area = document.getElementById('postCaption');
+        area.select();
+        document.execCommand('copy');
+        feedback.textContent = 'Legenda selecionada/copiada.';
+      }
+    });
+
+    document.getElementById('downloadCardBtn').addEventListener('click', () => {
+      const canvas = document.getElementById('postCanvas');
+      const link = document.createElement('a');
+      const slug = (activePostAppt?.pet || 'pet').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      link.download = `post-tia-duda-${slug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    document.getElementById('closePostDialog').addEventListener('click', () => {
+      document.getElementById('postDialog').close();
+    });
 
     function renderSlotsAndConflict() {
       const iso = document.getElementById('apptDate').value || currentDate;
