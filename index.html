@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tia Duda Banho e Tosa — Agenda</title>
+  <style>
+    :root {
+      --bg: #fdf8fb;
+      --surface: #ffffff;
+      --surface-soft: #f7eff9;
+      --ink: #2b2333;
+      --muted: #6e627a;
+      --border: #ead9f0;
+      --purple: #8d68b8;
+      --purple-dark: #6f4c99;
+      --purple-soft: #efe5fb;
+      --pink: #e58eb2;
+      --pink-soft: #fdebf2;
+      --ok-bg: #e9f8ef;
+      --ok-ink: #1e6b43;
+      --warn-bg: #fff7e2;
+      --warn-ink: #8a5a00;
+      --danger-bg: #fdeaea;
+      --danger-ink: #9e2a2b;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(111, 76, 153, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 96px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--purple-dark);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--pink);
+      font-weight: 600;
+    }
+
+    .icon-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--purple-dark);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn:hover {
+      background: var(--purple-soft);
+    }
+
+    .banner-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--pink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(111, 76, 153, 0.04);
+    }
+
+    .banner.purple {
+      border-left-color: var(--purple);
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .date-nav button {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--purple-dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .date-current {
+      text-align: center;
+    }
+
+    .date-current strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .date-current span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .day-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .day-toolbar select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-card strong {
+      font-size: 1rem;
+      color: var(--purple-dark);
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-box strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .appt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .appt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .appt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .appt-time {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .appt-title {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .appt-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--purple-dark);
+      border: 1px solid var(--border);
+    }
+
+    .badge.pink {
+      background: var(--pink-soft);
+      color: #9e3b64;
+      border-color: #
