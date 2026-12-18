@@ -524,6 +524,35 @@
       min-height: 18px;
       margin-top: 4px;
     }
+
+    .pet-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pet-item-btn:hover {
+      background: var(--purple-soft);
+    }
+
+    .history-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
   </style>
 </head>
 <body>
@@ -727,9 +756,13 @@
   </dialog>
 
   <dialog id="petsDialog">
-    <h2 style="margin:0 0 10px;font-size:1.1rem;">Cães cadastrados</h2>
-    <div id="petsList" style="max-height:280px;overflow-y:auto;font-size:0.86rem;"></div>
-    <div class="modal-actions">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;" id="petsDialogTitle">Cães cadastrados</h2>
+    <div id="petSearchWrap" class="field">
+      <label for="petSearchInput">Pesquisar por cachorro ou tutor</label>
+      <input type="search" id="petSearchInput" placeholder="Digite o nome do cão ou tutor..." />
+    </div>
+    <div id="petsList" style="max-height:310px;overflow-y:auto;font-size:0.86rem;"></div>
+    <div class="modal-actions" id="petsModalActions">
       <button type="button" class="btn-pri" id="closePets">Fechar</button>
     </div>
   </dialog>
@@ -752,6 +785,7 @@
     let forceOverlap = false;
     let activePostAppt = null;
     let loadedPhotoImg = null;
+    let selectedPetKey = null;
 
     function loadState() {
       try {
@@ -780,6 +814,12 @@
       const [y, m, d] = iso.split('-').map(Number);
       const dt = new Date(y, m - 1, d + days);
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
     }
 
     function parseDateObj(iso) {
@@ -1007,7 +1047,6 @@
       ctx.fillStyle = '#fdf8fb';
       ctx.fillRect(0, 0, w, h);
 
-      // Faixa superior lilás e rosa
       ctx.fillStyle = '#8d68b8';
       ctx.fillRect(0, 0, w, 120);
       ctx.fillStyle = '#e58eb2';
@@ -1017,7 +1056,6 @@
       ctx.font = 'bold 34px sans-serif';
       ctx.fillText('Tia Duda Banho e Tosa', 36, 72);
 
-      // Área da foto ou cartão central
       const boxX = 48;
       const boxY = 160;
       const boxW = w - 96;
@@ -1059,7 +1097,6 @@
       }
       ctx.restore();
 
-      // Rodapé com nome do pet e serviço
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(48, 654, w - 96, 104);
       ctx.strokeStyle = '#ead9f0';
@@ -1317,20 +1354,165 @@
       reader.readAsText(file);
     });
 
-    document.getElementById('btnPets').addEventListener('click', () => {
+    function getPetGroups() {
       const map = new Map();
       state.appointments.forEach(a => {
-        const key = `${a.pet.toLowerCase()}|${a.owner.toLowerCase()}`;
-        if (!map.has(key)) map.set(key, a);
+        const key = `${a.pet.trim().toLowerCase()}|${a.owner.trim().toLowerCase()}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            pet: a.pet,
+            owner: a.owner,
+            latest: a,
+            history: []
+          });
+        }
+        const entry = map.get(key);
+        entry.history.push(a);
+        if (`${a.date} ${a.time}` > `${entry.latest.date} ${entry.latest.time}`) {
+          entry.latest = a;
+        }
       });
-      const arr = [...map.values()];
-      document.getElementById('petsList').innerHTML = arr.length
-        ? arr.map(p => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${escapeHtml(p.pet)}</strong> · Tutor: ${escapeHtml(p.owner)} (${escapeHtml(p.size)}, ${escapeHtml(p.service)})</div>`).join('')
-        : '<p style="color:var(--muted);">Ainda não há cães cadastrados.</p>';
-      document.getElementById('petsDialog').showModal();
+
+      return [...map.values()]
+        .map(g => ({
+          ...g,
+          history: g.history.sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`))
+        }))
+        .sort((a, b) => a.pet.localeCompare(b.pet, 'pt-BR'));
+    }
+
+    function renderPetsDialog() {
+      const titleEl = document.getElementById('petsDialogTitle');
+      const searchWrap = document.getElementById('petSearchWrap');
+      const listEl = document.getElementById('petsList');
+      const actionsEl = document.getElementById('petsModalActions');
+      const groups = getPetGroups();
+
+      if (selectedPetKey) {
+        const petGroup = groups.find(g => g.key === selectedPetKey);
+        if (!petGroup) {
+          selectedPetKey = null;
+          renderPetsDialog();
+          return;
+        }
+
+        searchWrap.style.display = 'none';
+        titleEl.textContent = `${petGroup.pet} · Tutor: ${petGroup.owner}`;
+
+        const totalVisits = petGroup.history.length;
+        const historyHtml = petGroup.history.map(h => {
+          const priceText = h.price ? `R$ ${Number(h.price).toFixed(2).replace('.', ',')}` : 'Sem valor';
+          return `
+            <div class="history-card">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong>${formatDateBR(h.date)} às ${escapeHtml(h.time)}</strong>
+                <span class="badge">${escapeHtml(h.status)}</span>
+              </div>
+              <div style="color:var(--muted);margin-top:4px;">
+                ${escapeHtml(h.service)} · Porte ${escapeHtml(h.size)} · ${priceText} · ${h.paid ? 'Pago' : 'Pendente'}
+              </div>
+              ${h.notes ? `<div style="margin-top:6px;">Obs.: ${escapeHtml(h.notes)}</div>` : ''}
+              <div class="action-row" style="margin-top:8px;">
+                <button type="button" class="sm-btn" onclick="goToApptDate('${h.date}')">Ver na agenda</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.innerHTML = `
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+            Total de atendimentos registrados: <strong>${totalVisits}</strong> · Último porte/serviço: ${escapeHtml(petGroup.latest.size)}, ${escapeHtml(petGroup.latest.service)}
+          </div>
+          ${historyHtml}`;
+
+        actionsEl.innerHTML = `
+          <button type="button" class="btn-sec" id="backToPetsBtn">Voltar à lista</button>
+          <button type="button" class="btn-pri" id="newFromHistoryBtn">Novo agendamento</button>
+          <button type="button" class="btn-sec" id="closePets">Fechar</button>`;
+
+        document.getElementById('backToPetsBtn').addEventListener('click', () => {
+          selectedPetKey = null;
+          renderPetsDialog();
+        });
+        document.getElementById('newFromHistoryBtn').addEventListener('click', () => {
+          const base = petGroup.latest;
+          document.getElementById('petsDialog').close();
+          openModal({
+            pet: base.pet,
+            owner: base.owner,
+            whatsapp: base.whatsapp,
+            service: base.service,
+            size: base.size,
+            duration: base.duration,
+            price: base.price,
+            date: currentDate,
+            time: '08:00',
+            notes: base.notes
+          }, `Novo agendamento — ${base.pet}`);
+        });
+        document.getElementById('closePets').addEventListener('click', () => {
+          selectedPetKey = null;
+          document.getElementById('petsDialog').close();
+        });
+        return;
+      }
+
+      searchWrap.style.display = 'block';
+      titleEl.textContent = 'Cães cadastrados';
+      const query = (document.getElementById('petSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = groups.filter(g =>
+        !query ||
+        g.pet.toLowerCase().includes(query) ||
+        g.owner.toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        listEl.innerHTML = groups.length
+          ? '<p style="color:var(--muted);">Nenhum cão ou tutor encontrado para essa busca.</p>'
+          : '<p style="color:var(--muted);">Ainda não há cães cadastrados.</p>';
+      } else {
+        listEl.innerHTML = filtered.map(g => `
+          <button type="button" class="pet-item-btn" onclick="openPetHistory('${escapeHtml(g.key)}')">
+            <div>
+              <div><strong>${escapeHtml(g.pet)}</strong> · Tutor: ${escapeHtml(g.owner)}</div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+                ${escapeHtml(g.latest.size)}, ${escapeHtml(g.latest.service)} · ${g.history.length} atendimento${g.history.length > 1 ? 's' : ''}
+              </div>
+            </div>
+            <span class="badge">Histórico</span>
+          </button>`).join('');
+      }
+
+      actionsEl.innerHTML = `<button type="button" class="btn-pri" id="closePets">Fechar</button>`;
+      document.getElementById('closePets').addEventListener('click', () => {
+        selectedPetKey = null;
+        document.getElementById('petsDialog').close();
+      });
+    }
+
+    function openPetHistory(key) {
+      selectedPetKey = key;
+      renderPetsDialog();
+    }
+
+    function goToApptDate(iso) {
+      currentDate = iso;
+      selectedPetKey = null;
+      document.getElementById('petsDialog').close();
+      render();
+    }
+
+    document.getElementById('petSearchInput').addEventListener('input', () => {
+      renderPetsDialog();
     });
 
-    document.getElementById('closePets').addEventListener('click', () => document.getElementById('petsDialog').close());
+    document.getElementById('btnPets').addEventListener('click', () => {
+      selectedPetKey = null;
+      document.getElementById('petSearchInput').value = '';
+      renderPetsDialog();
+      document.getElementById('petsDialog').showModal();
+    });
 
     render();
   </script>
