@@ -6,25 +6,26 @@
   <title>Tia Duda Banho e Tosa — Agenda</title>
   <style>
     :root {
-      --bg: #fdf8fb;
+      --bg: #f7f1fc;
       --surface: #ffffff;
-      --surface-soft: #f7eff9;
-      --ink: #2b2333;
-      --muted: #6e627a;
-      --border: #ead9f0;
-      --purple: #8d68b8;
-      --purple-dark: #6f4c99;
-      --purple-soft: #efe5fb;
+      --surface-soft: #efe5fb;
+      --ink: #1b1424;
+      --muted: #554766;
+      --border: #d5bef0;
+      --purple: #c59ef2;
+      --purple-mid: #b282eb;
+      --purple-dark: #4f2d78;
+      --purple-soft: #e6d7fa;
       --pink: #e58eb2;
-      --pink-soft: #fdebf2;
-      --ok-bg: #e9f8ef;
-      --ok-ink: #1e6b43;
-      --warn-bg: #fff7e2;
-      --warn-ink: #8a5a00;
-      --danger-bg: #fdeaea;
-      --danger-ink: #9e2a2b;
+      --pink-soft: #f7d7e6;
+      --ok-bg: #c9f0d9;
+      --ok-ink: #143d26;
+      --warn-bg: #fae7b4;
+      --warn-ink: #473104;
+      --danger-bg: #f7c8cc;
+      --danger-ink: #57141b;
       --radius: 16px;
-      --shadow: 0 6px 20px rgba(111, 76, 153, 0.08);
+      --shadow: 0 8px 24px rgba(79, 45, 120, 0.1);
     }
 
     *, *::before, *::after {
@@ -34,10 +35,11 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, #f3e9fc 0%, var(--bg) 48%, #ede0fa 100%);
       color: var(--ink);
-      padding-bottom: 96px;
+      padding-bottom: 98px;
       line-height: 1.4;
+      min-height: 100vh;
     }
 
     .app {
@@ -52,42 +54,68 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), #dfb7f7);
+      border: 1px solid var(--purple-mid);
+      color: #140e1a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--purple-dark);
     }
 
     .brand p {
       margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: #b85b83;
+      font-size: 0.82rem;
+      color: #6d2b49;
       font-weight: 600;
     }
 
     .icon-actions {
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       width: 42px;
       height: 42px;
-      border-radius: 50%;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--purple-dark);
+      background: var(--purple-soft);
+      color: #140e1a;
       font-size: 1.05rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow);
     }
 
     .icon-btn:hover {
-      background: var(--purple-soft);
+      background: var(--purple);
     }
 
     .banner-stack {
@@ -103,12 +131,14 @@
       border-left: 5px solid var(--pink);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 8px rgba(111, 76, 153, 0.04);
+      font-size: 0.88rem;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(79, 45, 120, 0.05);
     }
 
     .banner.purple {
-      border-left-color: var(--purple);
+      background: var(--surface-soft);
+      border-left-color: var(--purple-mid);
     }
 
     .date-nav {
@@ -125,13 +155,18 @@
 
     .date-nav button {
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--purple-dark);
+      background: var(--purple-soft);
+      color: #140e1a;
+      font-weight: 700;
       width: 38px;
       height: 38px;
       border-radius: 10px;
       font-size: 1.15rem;
       cursor: pointer;
+    }
+
+    .date-nav button:hover {
+      background: var(--purple);
     }
 
     .date-current {
@@ -141,6 +176,7 @@
     .date-current strong {
       display: block;
       font-size: 1rem;
+      color: var(--ink);
     }
 
     .date-current span {
@@ -153,22 +189,30 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .day-toolbar select {
-      border: 1px solid var(--border);
+      border: 1px solid var(--purple-mid);
       background: var(--surface);
-      color: var(--ink);
+      color: #140e1a;
       border-radius: 8px;
       padding: 5px 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
     .summary-strip {
@@ -182,19 +226,27 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 10px;
       text-align: center;
+      box-shadow: 0 3px 10px rgba(79, 45, 120, 0.05);
     }
 
     .stat-card small {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     .stat-card strong {
-      font-size: 1rem;
-      color: var(--purple-dark);
+      font-size: 0.98rem;
+      color: #140e1a;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .empty-box {
@@ -236,8 +288,9 @@
 
     .appt-time {
       background: var(--purple-soft);
-      color: var(--purple-dark);
-      font-weight: 700;
+      border: 1px solid var(--purple-mid);
+      color: #140e1a;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -246,11 +299,12 @@
 
     .appt-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
+      color: var(--ink);
     }
 
     .appt-meta {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-top: 3px;
     }
@@ -263,38 +317,52 @@
     }
 
     .badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
+      font-weight: 600;
       padding: 3px 8px;
       border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--purple-dark);
+      background: var(--purple-soft);
+      color: #140e1a;
       border: 1px solid var(--border);
     }
 
     .badge.pink {
       background: var(--pink-soft);
-      color: #9e3b64;
-      border-color: #f6c8dc;
+      color: #140e1a;
+      border-color: #e4a3c1;
     }
 
     .badge.ok {
       background: var(--ok-bg);
       color: var(--ok-ink);
-      border-color: #bfe8cf;
+      border-color: #8fd4ab;
     }
 
     .badge.warn {
       background: var(--warn-bg);
       color: var(--warn-ink);
-      border-color: #f2dc9b;
+      border-color: #e2bf68;
     }
 
     .appt-obs {
       margin-top: 8px;
       background: var(--surface-soft);
-      padding: 7px 10px;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 10px;
       font-size: 0.83rem;
+    }
+
+    .appt-care {
+      margin-top: 6px;
+      background: var(--pink-soft);
+      border: 1px solid #e4a3c1;
+      color: #140e1a;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
     .status-row, .action-row {
@@ -306,8 +374,8 @@
 
     .pill-btn, .sm-btn {
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--surface-soft);
+      color: #140e1a;
       border-radius: 999px;
       padding: 5px 10px;
       font-size: 0.78rem;
@@ -320,36 +388,37 @@
 
     .pill-btn.active {
       background: var(--purple);
-      color: #ffffff;
-      border-color: var(--purple);
-      font-weight: 600;
+      color: #140e1a;
+      border-color: var(--purple-dark);
+      font-weight: 700;
     }
 
     .sm-btn.wa {
       background: var(--ok-bg);
-      border-color: #bfe8cf;
+      border-color: #8fd4ab;
       color: var(--ok-ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .sm-btn.ig {
       background: var(--pink-soft);
-      border-color: #f6c8dc;
-      color: #9e3b64;
-      font-weight: 600;
+      border-color: #e4a3c1;
+      color: #140e1a;
+      font-weight: 700;
     }
 
     .sm-btn.paid-ok {
       background: var(--ok-bg);
-      border-color: #bfe8cf;
+      border-color: #8fd4ab;
       color: var(--ok-ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .sm-btn.danger {
       background: var(--danger-bg);
-      border-color: #f3c2c2;
+      border-color: #e39ca2;
       color: var(--danger-ink);
+      font-weight: 600;
     }
 
     .fab-wrap {
@@ -366,15 +435,19 @@
     .fab-btn {
       width: 100%;
       max-width: 608px;
-      background: var(--purple);
-      color: #ffffff;
-      border: none;
+      background: linear-gradient(135deg, var(--purple), #d4b2f7);
+      color: #140e1a;
+      border: 2px solid var(--purple-mid);
       border-radius: 16px;
       padding: 14px;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(111, 76, 153, 0.28);
+      box-shadow: 0 8px 20px rgba(79, 45, 120, 0.22);
+    }
+
+    .fab-btn:hover {
+      background: linear-gradient(135deg, var(--purple-mid), var(--purple));
     }
 
     dialog {
@@ -387,7 +460,7 @@
     }
 
     dialog::backdrop {
-      background: rgba(43, 35, 51, 0.45);
+      background: rgba(27, 20, 36, 0.48);
     }
 
     .grid-2 {
@@ -403,7 +476,7 @@
     .field label {
       display: block;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 4px;
       color: var(--muted);
     }
@@ -415,7 +488,7 @@
       padding: 9px 10px;
       font-size: 0.92rem;
       background: var(--surface);
-      color: var(--ink);
+      color: #140e1a;
     }
 
     .slot-grid {
@@ -430,7 +503,7 @@
     .slot-btn {
       border: 1px solid var(--border);
       background: var(--purple-soft);
-      color: var(--ink);
+      color: #140e1a;
       border-radius: 8px;
       padding: 6px 4px;
       font-size: 0.75rem;
@@ -440,15 +513,15 @@
 
     .slot-btn.selected {
       background: var(--purple);
-      color: #ffffff;
-      border-color: var(--purple);
-      font-weight: 700;
+      color: #140e1a;
+      border-color: var(--purple-dark);
+      font-weight: 800;
     }
 
     .slot-btn.full {
       background: var(--danger-bg);
       color: var(--danger-ink);
-      border-color: #f3c2c2;
+      border-color: #e39ca2;
     }
 
     .alert-box {
@@ -461,13 +534,13 @@
     .alert-warn {
       background: var(--warn-bg);
       color: var(--warn-ink);
-      border: 1px solid #f2dc9b;
+      border: 1px solid #e2bf68;
     }
 
     .alert-danger {
       background: var(--danger-bg);
       color: var(--danger-ink);
-      border: 1px solid #f3c2c2;
+      border: 1px solid #e39ca2;
     }
 
     .modal-actions {
@@ -480,22 +553,26 @@
 
     .btn-sec {
       background: var(--surface-soft);
-      color: var(--ink);
+      color: #140e1a;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .btn-pri {
       background: var(--purple);
-      color: #ffffff;
-      border: none;
+      color: #140e1a;
+      border: 1px solid var(--purple-mid);
       border-radius: 10px;
       padding: 10px 16px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+    }
+
+    .btn-pri:hover {
+      background: var(--purple-mid);
     }
 
     .post-canvas-wrap {
@@ -520,7 +597,7 @@
     .copy-feedback {
       font-size: 0.8rem;
       color: var(--ok-ink);
-      font-weight: 600;
+      font-weight: 700;
       min-height: 18px;
       margin-top: 4px;
     }
@@ -534,7 +611,7 @@
       padding: 10px 12px;
       margin-bottom: 8px;
       cursor: pointer;
-      color: var(--ink);
+      color: #140e1a;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -552,15 +629,19 @@
       padding: 10px 12px;
       margin-bottom: 8px;
       font-size: 0.84rem;
+      color: var(--ink);
     }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <div class="brand">
-        <h1>Tia Duda Banho e Tosa</h1>
-        <p>Carinho, limpeza e agenda organizada</p>
+      <div class="brand-row">
+        <div class="brand-logo" aria-hidden="true">TD</div>
+        <div class="brand">
+          <h1>Tia Duda Banho e Tosa</h1>
+          <p>Carinho, limpeza e agenda organizada</p>
+        </div>
       </div>
       <div class="icon-actions">
         <button type="button" class="icon-btn" id="btnPets" title="Cães cadastrados">🐾</button>
@@ -585,28 +666,41 @@
     </div>
 
     <div class="day-toolbar">
-      <span id="capHint">Limite por bloco de 30 min:</span>
-      <select id="dayCapSelect" aria-label="Limite de vagas do dia">
-        <option value="1">1 cão</option>
-        <option value="2">2 cães</option>
-        <option value="3">3 cães</option>
-        <option value="4">4 cães</option>
-        <option value="99">Livre</option>
-      </select>
+      <div class="toolbar-group">
+        <span id="capHint">Vagas / 30 min:</span>
+        <select id="dayCapSelect" aria-label="Limite de vagas do dia">
+          <option value="1">1 cão</option>
+          <option value="2">2 cães</option>
+          <option value="3">3 cães</option>
+          <option value="4">4 cães</option>
+          <option value="99">Livre</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <span>Ver:</span>
+        <select id="viewFilterSelect" aria-label="Filtrar atendimentos do dia">
+          <option value="all">Todos</option>
+          <option value="pending">Não prontos</option>
+          <option value="ready">Prontos</option>
+        </select>
+      </div>
     </div>
 
     <div class="summary-strip">
       <div class="stat-card">
-        <small>Agendados</small>
+        <small>Marcados</small>
         <strong id="sumCount">0</strong>
+        <span id="sumDetail">0 banhos · 0 tosas</span>
       </div>
       <div class="stat-card">
         <small>Prontos</small>
         <strong id="sumReady">0</strong>
+        <span>no dia</span>
       </div>
       <div class="stat-card">
         <small>Recebido</small>
         <strong id="sumPaid">R$ 0,00</strong>
+        <span id="sumExpected">Previsto: R$ 0,00</span>
       </div>
     </div>
 
@@ -632,9 +726,15 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="whatsapp">WhatsApp do tutor</label>
-        <input type="tel" id="whatsapp" placeholder="(19) 99999-9999" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="breed">Raça</label>
+          <input type="text" id="breed" placeholder="Ex.: Shih Tzu, SRD" />
+        </div>
+        <div class="field">
+          <label for="whatsapp">WhatsApp do tutor</label>
+          <input type="tel" id="whatsapp" placeholder="(19) 99999-9999" />
+        </div>
       </div>
 
       <div class="grid-2">
@@ -686,8 +786,13 @@
       <div id="conflictBox"></div>
 
       <div class="field">
-        <label for="notes">Observações</label>
-        <textarea id="notes" rows="2" placeholder="Ex.: sensível ao secador, nó no pelo"></textarea>
+        <label for="careNotes">Cuidados fixos do pet</label>
+        <input type="text" id="careNotes" placeholder="Ex.: medo de secador, pele sensível" />
+      </div>
+
+      <div class="field">
+        <label for="notes">Observações deste atendimento</label>
+        <textarea id="notes" rows="2" placeholder="Ex.: nó atrás da orelha, pedir para cortar curto"></textarea>
       </div>
 
       <div class="modal-actions">
@@ -710,8 +815,26 @@
         </select>
       </div>
       <div class="field">
+        <label for="postTheme">Visual do card</label>
+        <select id="postTheme">
+          <option value="lilas">Lilás &amp; Rosa</option>
+          <option value="rosa">Rosa Pastel</option>
+          <option value="escuro">Destaque Escuro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
         <label for="postPhotoInput">Foto do cachorro</label>
         <input type="file" id="postPhotoInput" accept="image/*" />
+      </div>
+      <div class="field">
+        <label for="postShowInfo">Faixa inferior no card</label>
+        <select id="postShowInfo">
+          <option value="sim">Mostrar serviço e porte</option>
+          <option value="nao">Mostrar só o nome</option>
+        </select>
       </div>
     </div>
 
@@ -758,10 +881,10 @@
   <dialog id="petsDialog">
     <h2 style="margin:0 0 10px;font-size:1.1rem;" id="petsDialogTitle">Cães cadastrados</h2>
     <div id="petSearchWrap" class="field">
-      <label for="petSearchInput">Pesquisar por cachorro ou tutor</label>
-      <input type="search" id="petSearchInput" placeholder="Digite o nome do cão ou tutor..." />
+      <label for="petSearchInput">Pesquisar por cachorro, raça ou tutor</label>
+      <input type="search" id="petSearchInput" placeholder="Digite o nome do cão, raça ou tutor..." />
     </div>
-    <div id="petsList" style="max-height:310px;overflow-y:auto;font-size:0.86rem;"></div>
+    <div id="petsList" style="max-height:320px;overflow-y:auto;font-size:0.86rem;"></div>
     <div class="modal-actions" id="petsModalActions">
       <button type="button" class="btn-pri" id="closePets">Fechar</button>
     </div>
@@ -782,6 +905,8 @@
 
     let state = loadState();
     let currentDate = todayISO();
+    let viewFilter = 'all';
+    let editingId = null;
     let forceOverlap = false;
     let activePostAppt = null;
     let loadedPhotoImg = null;
@@ -822,6 +947,10 @@
       return `${d}/${m}/${y}`;
     }
 
+    function formatBRL(val) {
+      return `R$ ${Number(val || 0).toFixed(2).replace('.', ',')}`;
+    }
+
     function parseDateObj(iso) {
       const [y, m, d] = iso.split('-').map(Number);
       return new Date(y, m - 1, d);
@@ -854,7 +983,7 @@
         .sort((a, b) => toMin(a.time) - toMin(b.time));
     }
 
-    function evaluateCandidate(iso, timeStr, durationMin, service, size) {
+    function evaluateCandidate(iso, timeStr, durationMin, service, size, ignoreId = null) {
       const start = toMin(timeStr);
       const end = start + Number(durationMin || 60);
       const cap = getDayCap(iso);
@@ -862,6 +991,7 @@
       const isSoloWeekday = wd >= 1 && wd <= 4 && cap <= 2;
 
       const overlapping = getDayAppts(iso).filter(a => {
+        if (ignoreId && a.id === ignoreId) return false;
         const aStart = toMin(a.time);
         const aEnd = aStart + Number(a.duration || 60);
         return overlaps(start, end, aStart, aEnd);
@@ -887,7 +1017,10 @@
       for (let t = 480; t <= 1110; t += 30) {
         const cStart = t;
         const cEnd = t + Number(durationMin || 60);
-        const hits = getDayAppts(iso).filter(a => overlaps(cStart, cEnd, toMin(a.time), toMin(a.time) + Number(a.duration || 60)));
+        const hits = getDayAppts(iso).filter(a => {
+          if (ignoreId && a.id === ignoreId) return false;
+          return overlaps(cStart, cEnd, toMin(a.time), toMin(a.time) + Number(a.duration || 60));
+        });
         if (hits.length < cap) {
           suggestion = toHHMM(t);
           break;
@@ -905,17 +1038,24 @@
 
       const cap = getDayCap(currentDate);
       document.getElementById('dayCapSelect').value = String(cap);
+      document.getElementById('viewFilterSelect').value = viewFilter;
       document.getElementById('capHint').textContent =
-        dt.getDay() === 5 ? 'Sexta-feira — vagas por 30 min:' : 'Vagas por bloco de 30 min:';
+        dt.getDay() === 5 ? 'Sexta — vagas/30m:' : 'Vagas / 30 min:';
 
-      const list = getDayAppts(currentDate);
-      document.getElementById('sumCount').textContent = String(list.length);
-      document.getElementById('sumReady').textContent = String(list.filter(x => x.status === 'Pronto').length);
-      const paidSum = list.filter(x => x.paid).reduce((acc, x) => acc + Number(x.price || 0), 0);
-      document.getElementById('sumPaid').textContent = `R$ ${paidSum.toFixed(2).replace('.', ',')}`;
+      const allDayList = getDayAppts(currentDate);
+      const bathsCount = allDayList.filter(x => x.service === 'Banho').length;
+      const trimsCount = allDayList.length - bathsCount;
+      const paidSum = allDayList.filter(x => x.paid).reduce((acc, x) => acc + Number(x.price || 0), 0);
+      const expectedSum = allDayList.reduce((acc, x) => acc + Number(x.price || 0), 0);
+
+      document.getElementById('sumCount').textContent = String(allDayList.length);
+      document.getElementById('sumDetail').textContent = `${bathsCount} banho${bathsCount === 1 ? '' : 's'} · ${trimsCount} tosa${trimsCount === 1 ? '' : 's'}`;
+      document.getElementById('sumReady').textContent = String(allDayList.filter(x => x.status === 'Pronto').length);
+      document.getElementById('sumPaid').textContent = formatBRL(paidSum);
+      document.getElementById('sumExpected').textContent = `Previsto: ${formatBRL(expectedSum)}`;
 
       const dayBanner = document.getElementById('dayAlertBanner');
-      const heavyCount = list.filter(x => x.size === 'Grande' || x.service !== 'Banho').length;
+      const heavyCount = allDayList.filter(x => x.size === 'Grande' || x.service !== 'Banho').length;
       if (dt.getDay() >= 1 && dt.getDay() <= 4 && heavyCount >= 2) {
         dayBanner.style.display = 'block';
         dayBanner.textContent = `Dia com ${heavyCount} atendimentos de porte grande ou tosa — planeje pausas para não sobrecarregar.`;
@@ -923,12 +1063,20 @@
         dayBanner.style.display = 'none';
       }
 
+      const list = allDayList.filter(item => {
+        if (viewFilter === 'ready') return item.status === 'Pronto';
+        if (viewFilter === 'pending') return item.status !== 'Pronto';
+        return true;
+      });
+
       const container = document.getElementById('agendaList');
       if (!list.length) {
         container.innerHTML = `
           <div class="empty-box">
-            <strong>Nenhum cachorro marcado neste dia</strong>
-            <p style="margin:4px 0 0;font-size:0.86rem;">Toque em "+ Novo agendamento" para começar.</p>
+            <strong>${allDayList.length ? 'Nenhum atendimento nesse filtro' : 'Nenhum cachorro marcado neste dia'}</strong>
+            <p style="margin:4px 0 0;font-size:0.86rem;">
+              ${allDayList.length ? 'Troque o filtro acima para ver os demais agendamentos do dia.' : 'Toque em "+ Novo agendamento" para começar.'}
+            </p>
           </div>`;
         return;
       }
@@ -936,20 +1084,21 @@
       container.innerHTML = list.map(item => {
         const cleanPhone = (item.whatsapp || '').replace(/\D/g, '');
         const waConfirm = cleanPhone
-          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Olá ${item.owner}! Confirmando o horário de ${item.pet} (${item.service}) no dia ${item.date} às ${item.time} na Tia Duda Banho e Tosa.`)}`
+          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Olá ${item.owner}! Confirmando o horário de ${item.pet} (${item.service}) no dia ${formatDateBR(item.date)} às ${item.time} na Tia Duda Banho e Tosa.`)}`
           : '';
         const waReady = cleanPhone
           ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Olá ${item.owner}! ${item.pet} já está pronto e cheiroso aqui na Tia Duda Banho e Tosa.`)}`
           : '';
 
-        const priceLabel = item.price ? `R$ ${Number(item.price).toFixed(2).replace('.', ',')}` : 'Sem valor';
+        const priceLabel = item.price ? formatBRL(item.price) : 'Sem valor';
+        const breedText = item.breed ? ` · ${escapeHtml(item.breed)}` : '';
 
         return `
           <div class="appt-card">
             <div class="appt-top">
               <div>
                 <h2 class="appt-title">${escapeHtml(item.pet)} <span style="font-weight:500;color:var(--muted);font-size:0.88rem;">(${escapeHtml(item.owner)})</span></h2>
-                <div class="appt-meta">${escapeHtml(item.service)} · Porte ${escapeHtml(item.size)} · ${priceLabel}</div>
+                <div class="appt-meta">${escapeHtml(item.service)} · Porte ${escapeHtml(item.size)}${breedText} · ${priceLabel}</div>
               </div>
               <span class="appt-time">${escapeHtml(item.time)}</span>
             </div>
@@ -960,6 +1109,7 @@
               <span class="badge ${item.paid ? 'ok' : 'warn'}">${item.paid ? 'Pago' : 'Pendente'}</span>
             </div>
 
+            ${item.careNotes ? `<div class="appt-care">Cuidado fixo: ${escapeHtml(item.careNotes)}</div>` : ''}
             ${item.notes ? `<div class="appt-obs">Obs.: ${escapeHtml(item.notes)}</div>` : ''}
 
             <div class="status-row">
@@ -969,6 +1119,7 @@
             </div>
 
             <div class="action-row">
+              <button type="button" class="sm-btn" onclick="editAppt('${item.id}')">Editar</button>
               <button type="button" class="sm-btn ${item.paid ? 'paid-ok' : ''}" onclick="togglePaid('${item.id}')">
                 ${item.paid ? 'Pago' : 'Marcar pago'}
               </button>
@@ -1008,12 +1159,19 @@
       render();
     }
 
+    function editAppt(id) {
+      const target = state.appointments.find(a => a.id === id);
+      if (!target) return;
+      openModal(target, `Editar — ${target.pet}`, target.id);
+    }
+
     function scheduleNext(id) {
       const base = state.appointments.find(a => a.id === id);
       if (!base) return;
       openModal({
         pet: base.pet,
         owner: base.owner,
+        breed: base.breed || '',
         whatsapp: base.whatsapp,
         service: base.service,
         size: base.size,
@@ -1021,8 +1179,9 @@
         price: base.price,
         date: shiftISO(base.date, 7),
         time: base.time,
+        careNotes: base.careNotes || '',
         notes: base.notes
-      }, 'Agendar próximo (próxima semana)');
+      }, 'Agendar próximo (próxima semana)', null);
     }
 
     function buildCaption(appt, style) {
@@ -1037,29 +1196,74 @@
       return `${pet} passou por aqui para um ${srv} bem cheiroso e cheio de carinho na Tia Duda Banho e Tosa! Ficou demais!\n\n#tiadudabanhoetosa #banhoetosa #cachorro #fofura`;
     }
 
+    function getThemePalette(theme) {
+      if (theme === 'rosa') {
+        return {
+          bg: '#fff7fa',
+          top: '#e8a8c4',
+          strip: '#c59ef2',
+          topInk: '#140e1a',
+          cardBg: '#fdebf2',
+          accent: '#6d2b49',
+          boxBg: '#ffffff',
+          boxBorder: '#eabbd0',
+          text: '#1b1424',
+          sub: '#554766'
+        };
+      }
+      if (theme === 'escuro') {
+        return {
+          bg: '#231c2c',
+          top: '#8e63c4',
+          strip: '#e58eb2',
+          topInk: '#ffffff',
+          cardBg: '#322740',
+          accent: '#f5a9c8',
+          boxBg: '#2c2238',
+          boxBorder: '#533d6e',
+          text: '#ffffff',
+          sub: '#d7c9e8'
+        };
+      }
+      return {
+        bg: '#f7f1fc',
+        top: '#c59ef2',
+        strip: '#e58eb2',
+        topInk: '#140e1a',
+        cardBg: '#e6d7fa',
+        accent: '#6d2b49',
+        boxBg: '#ffffff',
+        boxBorder: '#d5bef0',
+        text: '#1b1424',
+        sub: '#554766'
+      };
+    }
+
     function drawPostCard() {
       const canvas = document.getElementById('postCanvas');
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
+      const theme = getThemePalette(document.getElementById('postTheme').value);
+      const showInfo = document.getElementById('postShowInfo').value === 'sim';
 
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#fdf8fb';
+      ctx.fillStyle = theme.bg;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = '#8d68b8';
-      ctx.fillRect(0, 0, w, 120);
-      ctx.fillStyle = '#e58eb2';
-      ctx.fillRect(0, 120, w, 14);
+      ctx.fillStyle = theme.top;
+      ctx.fillRect(0, 0, w, 116);
+      ctx.fillStyle = theme.strip;
+      ctx.fillRect(0, 116, w, 14);
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = theme.topInk;
       ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('Tia Duda Banho e Tosa', 36, 72);
+      ctx.fillText('Tia Duda Banho e Tosa', 36, 70);
 
       const boxX = 48;
-      const boxY = 160;
+      const boxY = 154;
       const boxW = w - 96;
-      const boxH = 470;
+      const boxH = 476;
 
       ctx.save();
       ctx.beginPath();
@@ -1084,32 +1288,35 @@
         }
         ctx.drawImage(loadedPhotoImg, offsetX, offsetY, drawW, drawH);
       } else {
-        ctx.fillStyle = '#efe5fb';
+        ctx.fillStyle = theme.cardBg;
         ctx.fillRect(boxX, boxY, boxW, boxH);
-        ctx.fillStyle = '#6f4c99';
+        ctx.fillStyle = theme.text;
         ctx.font = 'bold 48px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(activePostAppt?.pet || 'Pet Especial', w / 2, boxY + 215);
-        ctx.fillStyle = '#9e3b64';
-        ctx.font = '600 28px sans-serif';
-        ctx.fillText('Selecione uma foto ao lado para montar o card', w / 2, boxY + 270);
+        ctx.fillStyle = theme.accent;
+        ctx.font = '600 26px sans-serif';
+        ctx.fillText('Escolha uma foto para montar o card', w / 2, boxY + 268);
         ctx.textAlign = 'left';
       }
       ctx.restore();
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = theme.boxBg;
       ctx.fillRect(48, 654, w - 96, 104);
-      ctx.strokeStyle = '#ead9f0';
+      ctx.strokeStyle = theme.boxBorder;
       ctx.lineWidth = 3;
       ctx.strokeRect(48, 654, w - 96, 104);
 
-      ctx.fillStyle = '#2b2333';
+      ctx.fillStyle = theme.text;
       ctx.font = 'bold 34px sans-serif';
-      ctx.fillText(activePostAppt?.pet || 'Cachorro', 72, 698);
+      ctx.fillText(activePostAppt?.pet || 'Cachorro', 72, showInfo ? 698 : 716);
 
-      ctx.fillStyle = '#6e627a';
-      ctx.font = '24px sans-serif';
-      ctx.fillText(`${activePostAppt?.service || 'Banho'} · Porte ${activePostAppt?.size || ''}`, 72, 736);
+      if (showInfo) {
+        ctx.fillStyle = theme.sub;
+        ctx.font = '24px sans-serif';
+        const extra = activePostAppt?.breed ? ` · ${activePostAppt.breed}` : '';
+        ctx.fillText(`${activePostAppt?.service || 'Banho'} · Porte ${activePostAppt?.size || ''}${extra}`, 72, 736);
+      }
     }
 
     function openPostGenerator(id) {
@@ -1119,6 +1326,8 @@
       loadedPhotoImg = null;
       document.getElementById('postPhotoInput').value = '';
       document.getElementById('postStyle').value = 'carinho';
+      document.getElementById('postTheme').value = 'lilas';
+      document.getElementById('postShowInfo').value = 'sim';
       document.getElementById('copyFeedback').textContent = '';
       document.getElementById('postModalTitle').textContent = `Post do Instagram — ${appt.pet}`;
       document.getElementById('postCaption').value = buildCaption(appt, 'carinho');
@@ -1130,6 +1339,9 @@
       if (!activePostAppt) return;
       document.getElementById('postCaption').value = buildCaption(activePostAppt, e.target.value);
     });
+
+    document.getElementById('postTheme').addEventListener('change', drawPostCard);
+    document.getElementById('postShowInfo').addEventListener('change', drawPostCard);
 
     document.getElementById('postPhotoInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
@@ -1190,7 +1402,10 @@
       const slots = [];
       for (let t = 480; t <= 1110; t += 30) {
         const hhmm = toHHMM(t);
-        const count = dayList.filter(a => overlaps(t, t + dur, toMin(a.time), toMin(a.time) + Number(a.duration || 60))).length;
+        const count = dayList.filter(a => {
+          if (editingId && a.id === editingId) return false;
+          return overlaps(t, t + dur, toMin(a.time), toMin(a.time) + Number(a.duration || 60));
+        }).length;
         const isFull = count >= cap;
         const capText = cap >= 99 ? `${count}` : `${count}/${cap}`;
         slots.push(`
@@ -1200,7 +1415,7 @@
       }
       grid.innerHTML = slots.join('');
 
-      const evalRes = evaluateCandidate(iso, selectedTime, dur, srv, sz);
+      const evalRes = evaluateCandidate(iso, selectedTime, dur, srv, sz, editingId);
       const box = document.getElementById('conflictBox');
       const saveBtn = document.getElementById('saveApptBtn');
 
@@ -1224,11 +1439,13 @@
       renderSlotsAndConflict();
     }
 
-    function openModal(prefill = null, title = 'Novo agendamento') {
+    function openModal(prefill = null, title = 'Novo agendamento', editTargetId = null) {
+      editingId = editTargetId;
       forceOverlap = false;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('petName').value = prefill?.pet || '';
       document.getElementById('ownerName').value = prefill?.owner || '';
+      document.getElementById('breed').value = prefill?.breed || '';
       document.getElementById('whatsapp').value = prefill?.whatsapp || '';
       document.getElementById('service').value = prefill?.service || 'Banho';
       document.getElementById('size').value = prefill?.size || 'Pequeno';
@@ -1236,6 +1453,7 @@
       document.getElementById('price').value = prefill?.price ?? '';
       document.getElementById('apptDate').value = prefill?.date || currentDate;
       document.getElementById('apptTime').value = prefill?.time || '08:00';
+      document.getElementById('careNotes').value = prefill?.careNotes || '';
       document.getElementById('notes').value = prefill?.notes || '';
       renderSlotsAndConflict();
       document.getElementById('apptDialog').showModal();
@@ -1257,8 +1475,16 @@
       render();
     });
 
-    document.getElementById('openNewBtn').addEventListener('click', () => openModal());
-    document.getElementById('cancelAppt').addEventListener('click', () => document.getElementById('apptDialog').close());
+    document.getElementById('viewFilterSelect').addEventListener('change', (e) => {
+      viewFilter = e.target.value;
+      render();
+    });
+
+    document.getElementById('openNewBtn').addEventListener('click', () => openModal(null, 'Novo agendamento', null));
+    document.getElementById('cancelAppt').addEventListener('click', () => {
+      editingId = null;
+      document.getElementById('apptDialog').close();
+    });
 
     ['apptDate', 'apptTime', 'duration', 'service', 'size'].forEach(id => {
       document.getElementById(id).addEventListener('change', () => {
@@ -1275,17 +1501,17 @@
       const service = document.getElementById('service').value;
       const size = document.getElementById('size').value;
 
-      const evalRes = evaluateCandidate(iso, time, duration, service, size);
+      const evalRes = evaluateCandidate(iso, time, duration, service, size, editingId);
       if (evalRes.level !== 'ok' && !forceOverlap) {
         forceOverlap = true;
         renderSlotsAndConflict();
         return;
       }
 
-      state.appointments.push({
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      const payload = {
         pet: document.getElementById('petName').value.trim(),
         owner: document.getElementById('ownerName').value.trim(),
+        breed: document.getElementById('breed').value.trim(),
         whatsapp: document.getElementById('whatsapp').value.trim(),
         service,
         size,
@@ -1293,10 +1519,24 @@
         price: document.getElementById('price').value ? Number(document.getElementById('price').value) : 0,
         date: iso,
         time,
-        notes: document.getElementById('notes').value.trim(),
-        status: 'Agendado',
-        paid: false
-      });
+        careNotes: document.getElementById('careNotes').value.trim(),
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      if (editingId) {
+        const idx = state.appointments.findIndex(a => a.id === editingId);
+        if (idx !== -1) {
+          state.appointments[idx] = { ...state.appointments[idx], ...payload };
+        }
+        editingId = null;
+      } else {
+        state.appointments.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          ...payload,
+          status: 'Agendado',
+          paid: false
+        });
+      }
 
       saveState();
       currentDate = iso;
@@ -1401,8 +1641,13 @@
         titleEl.textContent = `${petGroup.pet} · Tutor: ${petGroup.owner}`;
 
         const totalVisits = petGroup.history.length;
+        const breedInfo = petGroup.latest.breed ? ` · Raça: ${escapeHtml(petGroup.latest.breed)}` : '';
+        const careBox = petGroup.latest.careNotes
+          ? `<div class="appt-care" style="margin-bottom:10px;">Cuidado fixo: ${escapeHtml(petGroup.latest.careNotes)}</div>`
+          : '';
+
         const historyHtml = petGroup.history.map(h => {
-          const priceText = h.price ? `R$ ${Number(h.price).toFixed(2).replace('.', ',')}` : 'Sem valor';
+          const priceText = h.price ? formatBRL(h.price) : 'Sem valor';
           return `
             <div class="history-card">
               <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
@@ -1420,9 +1665,10 @@
         }).join('');
 
         listEl.innerHTML = `
-          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
-            Total de atendimentos registrados: <strong>${totalVisits}</strong> · Último porte/serviço: ${escapeHtml(petGroup.latest.size)}, ${escapeHtml(petGroup.latest.service)}
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
+            Total de atendimentos: <strong>${totalVisits}</strong>${breedInfo} · Último: ${escapeHtml(petGroup.latest.size)}, ${escapeHtml(petGroup.latest.service)}
           </div>
+          ${careBox}
           ${historyHtml}`;
 
         actionsEl.innerHTML = `
@@ -1440,6 +1686,7 @@
           openModal({
             pet: base.pet,
             owner: base.owner,
+            breed: base.breed || '',
             whatsapp: base.whatsapp,
             service: base.service,
             size: base.size,
@@ -1447,8 +1694,9 @@
             price: base.price,
             date: currentDate,
             time: '08:00',
-            notes: base.notes
-          }, `Novo agendamento — ${base.pet}`);
+            careNotes: base.careNotes || '',
+            notes: ''
+          }, `Novo agendamento — ${base.pet}`, null);
         });
         document.getElementById('closePets').addEventListener('click', () => {
           selectedPetKey = null;
@@ -1464,24 +1712,28 @@
       const filtered = groups.filter(g =>
         !query ||
         g.pet.toLowerCase().includes(query) ||
-        g.owner.toLowerCase().includes(query)
+        g.owner.toLowerCase().includes(query) ||
+        (g.latest.breed || '').toLowerCase().includes(query)
       );
 
       if (!filtered.length) {
         listEl.innerHTML = groups.length
-          ? '<p style="color:var(--muted);">Nenhum cão ou tutor encontrado para essa busca.</p>'
+          ? '<p style="color:var(--muted);">Nenhum cão, raça ou tutor encontrado para essa busca.</p>'
           : '<p style="color:var(--muted);">Ainda não há cães cadastrados.</p>';
       } else {
-        listEl.innerHTML = filtered.map(g => `
-          <button type="button" class="pet-item-btn" onclick="openPetHistory('${escapeHtml(g.key)}')">
-            <div>
-              <div><strong>${escapeHtml(g.pet)}</strong> · Tutor: ${escapeHtml(g.owner)}</div>
-              <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-                ${escapeHtml(g.latest.size)}, ${escapeHtml(g.latest.service)} · ${g.history.length} atendimento${g.history.length > 1 ? 's' : ''}
+        listEl.innerHTML = filtered.map(g => {
+          const breedPart = g.latest.breed ? ` · ${escapeHtml(g.latest.breed)}` : '';
+          return `
+            <button type="button" class="pet-item-btn" onclick="openPetHistory('${escapeHtml(g.key)}')">
+              <div>
+                <div><strong>${escapeHtml(g.pet)}</strong> · Tutor: ${escapeHtml(g.owner)}</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+                  ${escapeHtml(g.latest.size)}, ${escapeHtml(g.latest.service)}${breedPart} · ${g.history.length} atendimento${g.history.length > 1 ? 's' : ''}
+                </div>
               </div>
-            </div>
-            <span class="badge">Histórico</span>
-          </button>`).join('');
+              <span class="badge">Histórico</span>
+            </button>`;
+        }).join('');
       }
 
       actionsEl.innerHTML = `<button type="button" class="btn-pri" id="closePets">Fechar</button>`;
