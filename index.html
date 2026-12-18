@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
       --shadow: 0 6px 20px rgba(111, 76, 153, 0.08);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -63,7 +63,7 @@
     .brand p {
       margin: 2px 0 0;
       font-size: 0.85rem;
-      color: var(--pink);
+      color: #b85b83;
       font-weight: 600;
     }
 
@@ -274,4 +274,834 @@
     .badge.pink {
       background: var(--pink-soft);
       color: #9e3b64;
-      border-color: #
+      border-color: #f6c8dc;
+    }
+
+    .badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: #bfe8cf;
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: #f2dc9b;
+    }
+
+    .appt-obs {
+      margin-top: 8px;
+      background: var(--surface-soft);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+    }
+
+    .status-row, .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill-btn, .sm-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill-btn.active {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+      font-weight: 600;
+    }
+
+    .sm-btn.wa {
+      background: var(--ok-bg);
+      border-color: #bfe8cf;
+      color: var(--ok-ink);
+      font-weight: 600;
+    }
+
+    .sm-btn.paid-ok {
+      background: var(--ok-bg);
+      border-color: #bfe8cf;
+      color: var(--ok-ink);
+      font-weight: 600;
+    }
+
+    .sm-btn.danger {
+      background: var(--danger-bg);
+      border-color: #f3c2c2;
+      color: var(--danger-ink);
+    }
+
+    .fab-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px;
+      background: linear-gradient(to top, var(--bg) 72%, transparent);
+      display: flex;
+      justify-content: center;
+    }
+
+    .fab-btn {
+      width: 100%;
+      max-width: 608px;
+      background: var(--purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(111, 76, 153, 0.28);
+    }
+
+    dialog {
+      width: min(94vw, 520px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    dialog::backdrop {
+      background: rgba(43, 35, 51, 0.45);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-height: 145px;
+      overflow-y: auto;
+      margin-top: 6px;
+    }
+
+    .slot-btn {
+      border: 1px solid var(--border);
+      background: var(--purple-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .slot-btn.selected {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+      font-weight: 700;
+    }
+
+    .slot-btn.full {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border-color: #f3c2c2;
+    }
+
+    .alert-box {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid #f2dc9b;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border: 1px solid #f3c2c2;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sec {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-pri {
+      background: var(--purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Tia Duda Banho e Tosa</h1>
+        <p>Carinho, limpeza e agenda organizada</p>
+      </div>
+      <div class="icon-actions">
+        <button type="button" class="icon-btn" id="btnPets" title="Cães cadastrados">🐾</button>
+        <button type="button" class="icon-btn" id="btnConfig" title="Ajustes e backup">⚙️</button>
+      </div>
+    </header>
+
+    <div class="banner-stack">
+      <div class="banner purple" id="ruleBanner">
+        Dias de semana sozinha: limite base de 2 vagas por 30 min (atenção extra se houver porte grande ou tosa). Sextas-feiras: padrão de 3 vagas.
+      </div>
+      <div class="banner" id="dayAlertBanner" style="display:none;"></div>
+    </div>
+
+    <div class="date-nav">
+      <button type="button" id="prevDay" aria-label="Dia anterior">&lt;</button>
+      <div class="date-current">
+        <strong id="dateTitle"></strong>
+        <span id="dateSub"></span>
+      </div>
+      <button type="button" id="nextDay" aria-label="Próximo dia">&gt;</button>
+    </div>
+
+    <div class="day-toolbar">
+      <span id="capHint">Limite por bloco de 30 min:</span>
+      <select id="dayCapSelect" aria-label="Limite de vagas do dia">
+        <option value="1">1 cão</option>
+        <option value="2">2 cães</option>
+        <option value="3">3 cães</option>
+        <option value="4">4 cães</option>
+        <option value="99">Livre</option>
+      </select>
+    </div>
+
+    <div class="summary-strip">
+      <div class="stat-card">
+        <small>Agendados</small>
+        <strong id="sumCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <small>Prontos</small>
+        <strong id="sumReady">0</strong>
+      </div>
+      <div class="stat-card">
+        <small>Recebido</small>
+        <strong id="sumPaid">R$ 0,00</strong>
+      </div>
+    </div>
+
+    <div id="agendaList" class="appt-list"></div>
+  </div>
+
+  <div class="fab-wrap">
+    <button type="button" class="fab-btn" id="openNewBtn">+ Novo agendamento</button>
+  </div>
+
+  <dialog id="apptDialog">
+    <form method="dialog" id="apptForm">
+      <h2 style="margin:0 0 12px;font-size:1.1rem;" id="modalTitle">Novo agendamento</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="petName">Cachorro *</label>
+          <input type="text" id="petName" required placeholder="Ex.: Mel" />
+        </div>
+        <div class="field">
+          <label for="ownerName">Tutor *</label>
+          <input type="text" id="ownerName" required placeholder="Ex.: Ana" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="whatsapp">WhatsApp do tutor</label>
+        <input type="tel" id="whatsapp" placeholder="(19) 99999-9999" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="service">Serviço</label>
+          <select id="service">
+            <option value="Banho">Banho</option>
+            <option value="Banho e Tosa">Banho e Tosa</option>
+            <option value="Tosa Higiênica">Tosa Higiênica</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="size">Porte</label>
+          <select id="size">
+            <option value="Pequeno">Pequeno</option>
+            <option value="Médio">Médio</option>
+            <option value="Grande">Grande</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="duration">Duração (min)</label>
+          <input type="number" id="duration" value="60" min="15" step="15" />
+        </div>
+        <div class="field">
+          <label for="price">Valor (R$)</label>
+          <input type="number" id="price" step="0.01" min="0" placeholder="0,00" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="apptDate">Data</label>
+          <input type="date" id="apptDate" required />
+        </div>
+        <div class="field">
+          <label for="apptTime">Horário (30/30 min)</label>
+          <input type="time" id="apptTime" value="08:00" step="1800" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ocupação dos blocos de 30 min neste dia</label>
+        <div class="slot-grid" id="slotGrid"></div>
+      </div>
+
+      <div id="conflictBox"></div>
+
+      <div class="field">
+        <label for="notes">Observações</label>
+        <textarea id="notes" rows="2" placeholder="Ex.: sensível ao secador, nó no pelo"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" id="cancelAppt">Cancelar</button>
+        <button type="submit" class="btn-pri" id="saveApptBtn">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="configDialog">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;">Regras da semana e backup</h2>
+    <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+      Padrão: dias de semana com 2 vagas (alerta extra se houver porte grande ou tosa sozinha) e sexta-feira com 3 vagas.
+    </p>
+    <div id="weekdayRules" class="grid-2"></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+    <div class="action-row">
+      <button type="button" class="sm-btn" id="exportBtn">Exportar backup (.json)</button>
+      <label class="sm-btn" style="cursor:pointer;">
+        Restaurar backup
+        <input type="file" id="importInput" accept="application/json" style="display:none;" />
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-pri" id="closeConfig">Concluir</button>
+    </div>
+  </dialog>
+
+  <dialog id="petsDialog">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;">Cães cadastrados</h2>
+    <div id="petsList" style="max-height:280px;overflow-y:auto;font-size:0.86rem;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-pri" id="closePets">Fechar</button>
+    </div>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = 'tia_duda_agenda_v1';
+    const STATUSES = ['Agendado', 'Chegou', 'No banho', 'Pronto'];
+    const WEEKDAYS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+
+    function defaultState() {
+      return {
+        weekdayCaps: { 0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 2 },
+        dayOverrides: {},
+        appointments: []
+      };
+    }
+
+    let state = loadState();
+    let currentDate = todayISO();
+    let forceOverlap = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftISO(iso, days) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseDateObj(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toMin(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function toHHMM(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function getDayCap(iso) {
+      if (state.dayOverrides[iso] !== undefined) return Number(state.dayOverrides[iso]);
+      const wd = parseDateObj(iso).getDay();
+      return Number(state.weekdayCaps[wd] ?? 2);
+    }
+
+    function overlaps(s1, e1, s2, e2) {
+      return s1 < e2 && s2 < e1;
+    }
+
+    function getDayAppts(iso) {
+      return state.appointments
+        .filter(a => a.date === iso)
+        .sort((a, b) => toMin(a.time) - toMin(b.time));
+    }
+
+    function evaluateCandidate(iso, timeStr, durationMin, service, size) {
+      const start = toMin(timeStr);
+      const end = start + Number(durationMin || 60);
+      const cap = getDayCap(iso);
+      const wd = parseDateObj(iso).getDay();
+      const isSoloWeekday = wd >= 1 && wd <= 4 && cap <= 2;
+
+      const overlapping = getDayAppts(iso).filter(a => {
+        const aStart = toMin(a.time);
+        const aEnd = aStart + Number(a.duration || 60);
+        return overlaps(start, end, aStart, aEnd);
+      });
+
+      const heavyOrTrim = size === 'Grande' || service !== 'Banho';
+      const existingHeavyOrTrim = overlapping.some(a => a.size === 'Grande' || a.service !== 'Banho');
+
+      let level = 'ok';
+      let message = '';
+
+      if (overlapping.length >= cap) {
+        level = 'danger';
+        const names = overlapping.map(x => `${x.pet} (${x.time})`).join(', ');
+        message = `Limite atingido (${overlapping.length}/${cap}) neste intervalo. Já marcado: ${names}.`;
+      } else if (isSoloWeekday && overlapping.length >= 1 && (heavyOrTrim || existingHeavyOrTrim)) {
+        level = 'warn';
+        const names = overlapping.map(x => `${x.pet} (${x.service}, ${x.size})`).join(', ');
+        message = `Atenção: em dia de semana sozinha há ${names} no mesmo horário e envolve porte grande ou tosa.`;
+      }
+
+      let suggestion = null;
+      for (let t = 480; t <= 1110; t += 30) {
+        const cStart = t;
+        const cEnd = t + Number(durationMin || 60);
+        const hits = getDayAppts(iso).filter(a => overlaps(cStart, cEnd, toMin(a.time), toMin(a.time) + Number(a.duration || 60)));
+        if (hits.length < cap) {
+          suggestion = toHHMM(t);
+          break;
+        }
+      }
+
+      return { level, message, suggestion };
+    }
+
+    function render() {
+      const dt = parseDateObj(currentDate);
+      document.getElementById('dateTitle').textContent = WEEKDAYS[dt.getDay()];
+      document.getElementById('dateSub').textContent =
+        currentDate === todayISO() ? `${dt.toLocaleDateString('pt-BR')} (hoje)` : dt.toLocaleDateString('pt-BR');
+
+      const cap = getDayCap(currentDate);
+      document.getElementById('dayCapSelect').value = String(cap);
+      document.getElementById('capHint').textContent =
+        dt.getDay() === 5 ? 'Sexta-feira — vagas por 30 min:' : 'Vagas por bloco de 30 min:';
+
+      const list = getDayAppts(currentDate);
+      document.getElementById('sumCount').textContent = String(list.length);
+      document.getElementById('sumReady').textContent = String(list.filter(x => x.status === 'Pronto').length);
+      const paidSum = list.filter(x => x.paid).reduce((acc, x) => acc + Number(x.price || 0), 0);
+      document.getElementById('sumPaid').textContent = `R$ ${paidSum.toFixed(2).replace('.', ',')}`;
+
+      const dayBanner = document.getElementById('dayAlertBanner');
+      const heavyCount = list.filter(x => x.size === 'Grande' || x.service !== 'Banho').length;
+      if (dt.getDay() >= 1 && dt.getDay() <= 4 && heavyCount >= 2) {
+        dayBanner.style.display = 'block';
+        dayBanner.textContent = `Dia com ${heavyCount} atendimentos de porte grande ou tosa — planeje pausas para não sobrecarregar.`;
+      } else {
+        dayBanner.style.display = 'none';
+      }
+
+      const container = document.getElementById('agendaList');
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>Nenhum cachorro marcado neste dia</strong>
+            <p style="margin:4px 0 0;font-size:0.86rem;">Toque em "+ Novo agendamento" para começar.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const cleanPhone = (item.whatsapp || '').replace(/\D/g, '');
+        const waConfirm = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Olá ${item.owner}! Confirmando o horário de ${item.pet} (${item.service}) no dia ${item.date} às ${item.time} na Tia Duda Banho e Tosa.`)}`
+          : '';
+        const waReady = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Olá ${item.owner}! ${item.pet} já está pronto e cheiroso aqui na Tia Duda Banho e Tosa.`)}`
+          : '';
+
+        const priceLabel = item.price ? `R$ ${Number(item.price).toFixed(2).replace('.', ',')}` : 'Sem valor';
+
+        return `
+          <div class="appt-card">
+            <div class="appt-top">
+              <div>
+                <h2 class="appt-title">${escapeHtml(item.pet)} <span style="font-weight:500;color:var(--muted);font-size:0.88rem;">(${escapeHtml(item.owner)})</span></h2>
+                <div class="appt-meta">${escapeHtml(item.service)} · Porte ${escapeHtml(item.size)} · ${priceLabel}</div>
+              </div>
+              <span class="appt-time">${escapeHtml(item.time)}</span>
+            </div>
+
+            <div class="badges">
+              <span class="badge">${escapeHtml(item.status)}</span>
+              <span class="badge pink">${Number(item.duration)} min</span>
+              <span class="badge ${item.paid ? 'ok' : 'warn'}">${item.paid ? 'Pago' : 'Pendente'}</span>
+            </div>
+
+            ${item.notes ? `<div class="appt-obs">Obs.: ${escapeHtml(item.notes)}</div>` : ''}
+
+            <div class="status-row">
+              ${STATUSES.map(st => `
+                <button type="button" class="pill-btn ${item.status === st ? 'active' : ''}" onclick="setStatus('${item.id}', '${st}')">${st}</button>
+              `).join('')}
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="sm-btn ${item.paid ? 'paid-ok' : ''}" onclick="togglePaid('${item.id}')">
+                ${item.paid ? 'Pago' : 'Marcar pago'}
+              </button>
+              <button type="button" class="sm-btn" onclick="scheduleNext('${item.id}')">Agendar próximo</button>
+              ${waConfirm ? `<a class="sm-btn wa" target="_blank" rel="noopener" href="${waConfirm}">WhatsApp confirmar</a>` : ''}
+              ${item.status === 'Pronto' && waReady ? `<a class="sm-btn wa" target="_blank" rel="noopener" href="${waReady}">Avisar pronto</a>` : ''}
+              <button type="button" class="sm-btn danger" onclick="removeAppt('${item.id}')">Excluir</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function setStatus(id, status) {
+      const target = state.appointments.find(a => a.id === id);
+      if (!target) return;
+      target.status = status;
+      saveState();
+      render();
+    }
+
+    function togglePaid(id) {
+      const target = state.appointments.find(a => a.id === id);
+      if (!target) return;
+      target.paid = !target.paid;
+      saveState();
+      render();
+    }
+
+    function removeAppt(id) {
+      state.appointments = state.appointments.filter(a => a.id !== id);
+      saveState();
+      render();
+    }
+
+    function scheduleNext(id) {
+      const base = state.appointments.find(a => a.id === id);
+      if (!base) return;
+      openModal({
+        pet: base.pet,
+        owner: base.owner,
+        whatsapp: base.whatsapp,
+        service: base.service,
+        size: base.size,
+        duration: base.duration,
+        price: base.price,
+        date: shiftISO(base.date, 7),
+        time: base.time,
+        notes: base.notes
+      }, 'Agendar próximo (próxima semana)');
+    }
+
+    function renderSlotsAndConflict() {
+      const iso = document.getElementById('apptDate').value || currentDate;
+      const selectedTime = document.getElementById('apptTime').value || '08:00';
+      const dur = Number(document.getElementById('duration').value || 60);
+      const srv = document.getElementById('service').value;
+      const sz = document.getElementById('size').value;
+      const cap = getDayCap(iso);
+      const dayList = getDayAppts(iso);
+
+      const grid = document.getElementById('slotGrid');
+      const slots = [];
+      for (let t = 480; t <= 1110; t += 30) {
+        const hhmm = toHHMM(t);
+        const count = dayList.filter(a => overlaps(t, t + dur, toMin(a.time), toMin(a.time) + Number(a.duration || 60))).length;
+        const isFull = count >= cap;
+        const capText = cap >= 99 ? `${count}` : `${count}/${cap}`;
+        slots.push(`
+          <button type="button" class="slot-btn ${hhmm === selectedTime ? 'selected' : ''} ${isFull ? 'full' : ''}" onclick="pickSlot('${hhmm}')">
+            ${hhmm}<br/><span>${isFull ? 'Cheio' : capText}</span>
+          </button>`);
+      }
+      grid.innerHTML = slots.join('');
+
+      const evalRes = evaluateCandidate(iso, selectedTime, dur, srv, sz);
+      const box = document.getElementById('conflictBox');
+      const saveBtn = document.getElementById('saveApptBtn');
+
+      if (evalRes.level === 'ok') {
+        box.innerHTML = '';
+        saveBtn.textContent = 'Salvar';
+        forceOverlap = false;
+      } else {
+        const cls = evalRes.level === 'danger' ? 'alert-danger' : 'alert-warn';
+        const sugHtml = evalRes.suggestion && evalRes.suggestion !== selectedTime
+          ? `<div style="margin-top:6px;"><button type="button" class="sm-btn" onclick="pickSlot('${evalRes.suggestion}')">Usar horário livre ${evalRes.suggestion}</button></div>`
+          : '';
+        box.innerHTML = `<div class="alert-box ${cls}">${escapeHtml(evalRes.message)}${sugHtml}</div>`;
+        saveBtn.textContent = forceOverlap ? 'Confirmar encaixe' : 'Salvar mesmo assim (encaixe)';
+      }
+    }
+
+    function pickSlot(hhmm) {
+      document.getElementById('apptTime').value = hhmm;
+      forceOverlap = false;
+      renderSlotsAndConflict();
+    }
+
+    function openModal(prefill = null, title = 'Novo agendamento') {
+      forceOverlap = false;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('petName').value = prefill?.pet || '';
+      document.getElementById('ownerName').value = prefill?.owner || '';
+      document.getElementById('whatsapp').value = prefill?.whatsapp || '';
+      document.getElementById('service').value = prefill?.service || 'Banho';
+      document.getElementById('size').value = prefill?.size || 'Pequeno';
+      document.getElementById('duration').value = prefill?.duration || 60;
+      document.getElementById('price').value = prefill?.price ?? '';
+      document.getElementById('apptDate').value = prefill?.date || currentDate;
+      document.getElementById('apptTime').value = prefill?.time || '08:00';
+      document.getElementById('notes').value = prefill?.notes || '';
+      renderSlotsAndConflict();
+      document.getElementById('apptDialog').showModal();
+    }
+
+    document.getElementById('prevDay').addEventListener('click', () => {
+      currentDate = shiftISO(currentDate, -1);
+      render();
+    });
+
+    document.getElementById('nextDay').addEventListener('click', () => {
+      currentDate = shiftISO(currentDate, 1);
+      render();
+    });
+
+    document.getElementById('dayCapSelect').addEventListener('change', (e) => {
+      state.dayOverrides[currentDate] = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById('openNewBtn').addEventListener('click', () => openModal());
+    document.getElementById('cancelAppt').addEventListener('click', () => document.getElementById('apptDialog').close());
+
+    ['apptDate', 'apptTime', 'duration', 'service', 'size'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        forceOverlap = false;
+        renderSlotsAndConflict();
+      });
+    });
+
+    document.getElementById('apptForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const iso = document.getElementById('apptDate').value;
+      const time = document.getElementById('apptTime').value;
+      const duration = Number(document.getElementById('duration').value || 60);
+      const service = document.getElementById('service').value;
+      const size = document.getElementById('size').value;
+
+      const evalRes = evaluateCandidate(iso, time, duration, service, size);
+      if (evalRes.level !== 'ok' && !forceOverlap) {
+        forceOverlap = true;
+        renderSlotsAndConflict();
+        return;
+      }
+
+      state.appointments.push({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        pet: document.getElementById('petName').value.trim(),
+        owner: document.getElementById('ownerName').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim(),
+        service,
+        size,
+        duration,
+        price: document.getElementById('price').value ? Number(document.getElementById('price').value) : 0,
+        date: iso,
+        time,
+        notes: document.getElementById('notes').value.trim(),
+        status: 'Agendado',
+        paid: false
+      });
+
+      saveState();
+      currentDate = iso;
+      document.getElementById('apptDialog').close();
+      render();
+    });
+
+    document.getElementById('btnConfig').addEventListener('click', () => {
+      const wrap = document.getElementById('weekdayRules');
+      wrap.innerHTML = WEEKDAYS.map((name, idx) => `
+        <div class="field" style="margin-bottom:6px;">
+          <label>${name}</label>
+          <select onchange="setWeekdayCap(${idx}, this.value)">
+            ${[1,2,3,4,99].map(v => `<option value="${v}" ${Number(state.weekdayCaps[idx]) === v ? 'selected' : ''}>${v >= 99 ? 'Livre' : `${v} cão${v>1?'s':''}`}</option>`).join('')}
+          </select>
+        </div>`).join('');
+      document.getElementById('configDialog').showModal();
+    });
+
+    function setWeekdayCap(idx, val) {
+      state.weekdayCaps[idx] = Number(val);
+      saveState();
+      render();
+    }
+
+    document.getElementById('closeConfig').addEventListener('click', () => document.getElementById('configDialog').close());
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-tia-duda-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed && Array.isArray(parsed.appointments)) {
+            state = { ...defaultState(), ...parsed };
+            saveState();
+            render();
+            document.getElementById('configDialog').close();
+          }
+        } catch {
+          alert('Arquivo de backup inválido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnPets').addEventListener('click', () => {
+      const map = new Map();
+      state.appointments.forEach(a => {
+        const key = `${a.pet.toLowerCase()}|${a.owner.toLowerCase()}`;
+        if (!map.has(key)) map.set(key, a);
+      });
+      const arr = [...map.values()];
+      document.getElementById('petsList').innerHTML = arr.length
+        ? arr.map(p => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${escapeHtml(p.pet)}</strong> · Tutor: ${escapeHtml(p.owner)} (${escapeHtml(p.size)}, ${escapeHtml(p.service)})</div>`).join('')
+        : '<p style="color:var(--muted);">Ainda não há cães cadastrados.</p>';
+      document.getElementById('petsDialog').showModal();
+    });
+
+    document.getElementById('closePets').addEventListener('click', () => document.getElementById('petsDialog').close());
+
+    render();
+  </script>
+</body>
+</html>
